@@ -1,0 +1,50 @@
+name: htif
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: htif-xirang-bsv
+  display_name: Spike Host-Target Interface
+  summary: Spike HTIF tohost/fromhost exit and console interface.
+  category: peripheral
+  subcategories:
+  - htif
+  ip_family: htif
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  fifoDepth:
+    type: int
+    default: 8
+    range: [4, 32]
+features: {}
+test:
+  unused:
+  - con_rx_data_in
+  - tohost_hi
+  - tohost_hi_wr
+  - tohost_lo
+  - tohost_lo_wr
+emit:
+- kind: bsv
+  package: Htif
+  module: mkHtif
+  config_type: HtifCfg
+  interface: HtifIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1

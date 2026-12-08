@@ -1,0 +1,59 @@
+ip: htif
+contract: { aw: 8, dw: 32 }
+base: 0x10013000
+size: 0x100
+regs:
+  - name: tohost_lo
+    offset: 0x00
+    desc: lower 32 bits of tohost
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: tohost_hi
+    offset: 0x04
+    desc: upper 32 bits of tohost (device/cmd)
+    fields:
+      - { name: val, width: 32, sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: fromhost_lo
+    offset: 0x08
+    desc: lower 32 bits of fromhost
+    fields:
+      - { name: val, width: 32, sw: rw, hw: rw, reset: 0 }
+  - name: fromhost_hi
+    offset: 0x0C
+    desc: upper 32 bits of fromhost
+    fields:
+      - { name: val, width: 32, sw: rw, hw: rw, reset: 0 }
+  - name: con_tx
+    offset: 0x10
+    desc: last console byte written via device=1 cmd=1
+    fields:
+      - { name: data, bits: "7:0", sw: r, hw: w }
+      - { name: count, bits: "15:8", sw: r, hw: w }
+  - name: con_rx
+    offset: 0x14
+    desc: host-injected RX byte for console
+    fields:
+      - { name: data, bits: "7:0", sw: rw, hw: rw, reset: 0 }
+      - { name: valid, bits: "8:8", sw: rw, hw: rw, reset: 0 }
+  - name: status
+    offset: 0x18
+    desc: HTIF status
+    fields:
+      - { name: halted, bits: "0:0", sw: r, hw: w }
+      - { name: exit_code, bits: "15:1", sw: r, hw: w }
+      - { name: irq_en, bits: "16:16", sw: rw, hw: r, reset: 0 }
+  - name: arch_id
+    offset: 0xF4
+    desc: architecture identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: cap
+    offset: 0xF8
+    desc: hardware capability mask
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
+  - name: version
+    offset: 0xFC
+    desc: IP revision identifier
+    fields:
+      - { name: val, width: 32, sw: r, hw: w, reset: 0 }
